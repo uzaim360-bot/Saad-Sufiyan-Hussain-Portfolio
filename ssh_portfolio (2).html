@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSH Portfolio | Saad Sufiyan Hussain - IT & Network Engineer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090b',
+                        charcoal: '#101014',
+                        goldAccent: '#c6a87c',
+                        goldHover: '#dcc29b',
+                        electricCyan: '#94a3b8',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Quiet Luxury Matte Obsidian Styling with Rich Ambient Golden & Slate Depth */
+        body {
+            background-color: #08090d;
+            color: #e4e4e7;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: 
+                radial-gradient(ellipse 80% 50% at 12% 0%, rgba(198, 168, 124, 0.13) 0px, transparent 55%),
+                radial-gradient(ellipse 70% 55% at 88% 12%, rgba(223, 177, 91, 0.07) 0px, transparent 50%),
+                radial-gradient(ellipse 75% 60% at 90% 95%, rgba(56, 189, 248, 0.06) 0px, transparent 55%),
+                radial-gradient(ellipse 65% 50% at 15% 85%, rgba(198, 168, 124, 0.06) 0px, transparent 50%),
+                linear-gradient(180deg, #0b0c11 0%, #07080b 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            letter-spacing: -0.01em;
+        }
+
+        /* Understated Hairline Architectural Panels */
+        .glass-panel {
+            background: linear-gradient(180deg, rgba(18, 19, 25, 0.84) 0%, rgba(13, 14, 19, 0.88) 100%);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(198, 168, 124, 0.13);
+            box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+        }
+
+        .glass-panel-gold {
+            background: 
+                radial-gradient(circle at 85% 15%, rgba(198, 168, 124, 0.12) 0%, transparent 48%),
+                radial-gradient(circle at 10% 90%, rgba(198, 168, 124, 0.06) 0%, transparent 45%),
+                linear-gradient(160deg, rgba(23, 23, 30, 0.92) 0%, rgba(12, 13, 18, 0.95) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(198, 168, 124, 0.28);
+            box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.9), 0 0 40px -15px rgba(198, 168, 124, 0.08), inset 0 1px 0 0 rgba(220, 194, 155, 0.12);
+        }
+
+        .glass-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.065);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            background: linear-gradient(180deg, rgba(198, 168, 124, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border-color: rgba(198, 168, 124, 0.36);
+            box-shadow: 0 12px 30px -15px rgba(198, 168, 124, 0.14);
+            transform: translateY(-2px);
+        }
+
+        /* Nav Active Tab — Quiet Champagne Underline & Pill */
+        .nav-tab-active {
+            color: #f8fafc !important;
+            background: rgba(198, 168, 124, 0.12) !important;
+            border: 1px solid rgba(198, 168, 124, 0.35) !important;
+            font-weight: 600 !important;
+        }
+
+        /* Section Scroll Offset for Fixed Sticky Header */
+        section {
+            scroll-margin-top: 100px;
+        }
+
+        /* Toast Popup Animation */
+        #toast {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Multi-Page Print & PDF Export Rules */
+        @media print {
+            @page {
+                margin: 12mm 10mm;
+                size: A4 portrait;
+            }
+
+            html, body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 9.5pt !important;
+                line-height: 1.45 !important;
+                overflow: visible !important;
+            }
+
+            .no-print, header, #toast, footer, .nav-tabs-container, #editor-modal, #reset-confirm-modal {
+                display: none !important;
+            }
+
+            .print-full {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .section-block {
+                display: block !important;
+                page-break-inside: avoid;
+                margin-bottom: 1.25rem !important;
+            }
+
+            .glass-panel, .glass-panel-gold, .glass-card {
+                background: #ffffff !important;
+                border: 1px solid #e2e8f0 !important;
+                box-shadow: none !important;
+                color: #0f172a !important;
+                padding: 1.15rem !important;
+            }
+
+            .text-goldAccent, .text-electricCyan, .text-gray-300, .text-gray-400, .text-zinc-300, .text-zinc-400 {
+                color: #1e293b !important;
+            }
+
+            .text-white, .text-slate-50 {
+                color: #0f172a !important;
+            }
+
+            .print-tag {
+                background: #f8fafc !important;
+                color: #0f172a !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+
+            .print-avatar {
+                width: 85px !important;
+                height: 85px !important;
+                border-radius: 50% !important;
+                border: 1.5px solid #c6a87c !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-goldAccent/30 selection:text-white">
+
+    <!-- Clipboard Toast Notification -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-[-20px] glass-panel-gold px-5 py-2.5 rounded-full flex items-center gap-2.5 text-xs tracking-wide text-goldAccent shadow-2xl no-print">
+        <i class="fa-solid fa-check text-goldAccent"></i>
+        <span id="toast-msg" class="font-medium text-slate-50">Copied to clipboard</span>
+    </div>
+
+    <!-- STICKY TOP HEADER WITH INTEGRATED TABS -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-white/[0.06] px-4 sm:px-8 py-3.5 no-print">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+            
+            <!-- Monogram & Brand -->
+            <a href="#overview" class="flex items-center gap-3.5 group shrink-0">
+                <div class="w-9 h-9 rounded-lg bg-charcoal border border-goldAccent/40 flex items-center justify-center text-goldAccent font-serif font-semibold text-base tracking-widest group-hover:border-goldAccent transition-colors">
+                    SSH
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif font-semibold text-lg text-slate-50 tracking-wide leading-none group-hover:text-goldAccent transition-colors">SSH Portfolio</span>
+                    <span class="text-[9px] font-mono tracking-[0.22em] text-zinc-400 uppercase mt-1">Executive Engineering</span>
+                </div>
+            </a>
+
+            <!-- Integrated Section Navigation Tabs -->
+            <nav class="nav-tabs-container hidden lg:flex items-center gap-1 bg-obsidian/70 p-1 rounded-full border border-white/[0.06] text-[11px] font-medium tracking-wide">
+                <a href="#overview" id="nav-overview" class="nav-tab px-4 py-1.5 rounded-full text-zinc-400 hover:text-slate-50 border border-transparent transition-all flex items-center gap-2 nav-tab-active">
+                    Overview
+                </a>
+                <a href="#skills" id="nav-skills" class="nav-tab px-4 py-1.5 rounded-full text-zinc-400 hover:text-slate-50 border border-transparent transition-all flex items-center gap-2">
+                    Skills
+                </a>
+                <a href="#experience" id="nav-experience" class="nav-tab px-4 py-1.5 rounded-full text-zinc-400 hover:text-slate-50 border border-transparent transition-all flex items-center gap-2">
+                    Experience
+                </a>
+                <a href="#education" id="nav-education" class="nav-tab px-4 py-1.5 rounded-full text-zinc-400 hover:text-slate-50 border border-transparent transition-all flex items-center gap-2">
+                    Education
+                </a>
+                <a href="#contact" id="nav-contact" class="nav-tab px-4 py-1.5 rounded-full text-zinc-400 hover:text-slate-50 border border-transparent transition-all flex items-center gap-2">
+            <!-- Export / Save PDF & Edit Resume Action Buttons -->
+            <div class="flex items-center gap-2">
+                <button onclick="openEditor()" class="px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] bg-charcoal hover:bg-white/[0.06] text-slate-50 border border-white/[0.14] hover:border-goldAccent/50 rounded-lg transition-all duration-300 flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-goldAccent text-[11px]"></i>
+                    <span>Edit Resume</span>
+                </button>
+                <button onclick="window.print()" class="px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] bg-goldAccent/10 hover:bg-goldAccent hover:text-obsidian text-goldAccent border border-goldAccent/40 rounded-lg transition-all duration-300 flex items-center gap-2">
+                    <i class="fa-solid fa-file-pdf text-[11px]"></i>
+                    <span class="hidden sm:inline">Export PDF</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Tabs Row -->
+        <div class="flex lg:hidden items-center justify-center gap-1 mt-3 pt-2.5 border-t border-white/[0.06] overflow-x-auto text-[11px] font-medium tracking-wide">
+            <a href="#overview" class="px-3 py-1 rounded-md text-zinc-400 hover:text-goldAccent whitespace-nowrap">Overview</a>
+            <a href="#skills" class="px-3 py-1 rounded-md text-zinc-400 hover:text-goldAccent whitespace-nowrap">Skills</a>
+            <a href="#experience" class="px-3 py-1 rounded-md text-zinc-400 hover:text-goldAccent whitespace-nowrap">Experience</a>
+            <a href="#education" class="px-3 py-1 rounded-md text-zinc-400 hover:text-goldAccent whitespace-nowrap">Education</a>
+            <a href="#contact" class="px-3 py-1 rounded-md text-zinc-400 hover:text-goldAccent whitespace-nowrap">Contact</a>
+        </div>
+    </header>
+
+    <!-- MAIN PAGE CONTAINER -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 w-full flex-grow print-full space-y-10">
+        
+        <!-- OVERVIEW / HERO SECTION -->
+        <section id="overview" class="section-block glass-panel-gold rounded-2xl p-7 sm:p-11 relative overflow-hidden">
+            <!-- Subtle Champagne Ambient Corner Glow -->
+            <div class="absolute -right-24 -top-24 w-96 h-96 bg-goldAccent/[0.09] rounded-full blur-3xl pointer-events-none no-print"></div>
+            <div class="absolute -left-24 -bottom-24 w-80 h-80 bg-goldAccent/[0.05] rounded-full blur-3xl pointer-events-none no-print"></div>
+
+            <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-9 relative z-10">
+                
+                <!-- PROFILE PICTURE FRAME -->
+                <div class="relative shrink-0">
+                    <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-2xl p-1 bg-gradient-to-br from-goldAccent/60 via-charcoal to-goldAccent/25 border border-goldAccent/45 shadow-xl shadow-black/60 overflow-hidden">
+                        <img id="render-photo" src="https://i.ibb.co/0p13NQC3/image.jpg" 
+                             onerror="this.onerror=null; this.src='https://i.ibb.co/VMyPzG9/Saad-Sufiyan-Hussain.jpg';" 
+                             alt="Saad Sufiyan Hussain" 
+                             class="w-full h-full object-cover rounded-xl print-avatar">
+                    </div>
+                    <div id="render-verified-badge" class="absolute -bottom-2 -right-2 bg-goldAccent text-obsidian text-[9px] font-bold font-mono tracking-widest px-2.5 py-0.5 rounded-md shadow-md no-print">
+                        VERIFIED
+                    </div>
+                </div>
+
+                <!-- PROFILE INFO & BIO -->
+                <div class="flex-grow text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.24em] text-goldAccent mb-3 no-print">
+                        <span class="w-1.5 h-1.5 rounded-full bg-goldAccent"></span>
+                        <span id="render-role-badge">Senior IT & Network Infrastructure Engineer</span>
+                    </div>
+
+                    <h1 id="render-full-name" class="text-4xl sm:text-5xl font-serif font-semibold text-slate-50 tracking-tight leading-[1.1] mb-2.5">
+                        Saad Sufiyan Hussain
+                    </h1>
+
+                    <p id="render-headline" class="text-sm sm:text-base text-zinc-400 font-normal tracking-wide mb-6">
+                        Enterprise Network Architecture • Multi-Vendor Security • Virtualization
+                    </p>
+
+                    <!-- Contact Details Badges -->
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2.5 text-xs text-zinc-300">
+                        <button id="render-email-btn" onclick="copyField('email', 'Email address copied')" class="px-3.5 py-2 rounded-lg bg-white/[0.02] border border-white/[0.07] hover:border-goldAccent/40 transition-all flex items-center gap-2.5 group print-tag">
+                            <i class="fa-regular fa-envelope text-goldAccent text-[11px]"></i>
+                            <span id="render-email-top">saad.hussain7@outlook.com</span>
+                            <i class="fa-regular fa-copy opacity-0 group-hover:opacity-100 transition-opacity text-[10px] text-zinc-500 no-print"></i>
+                        </button>
+
+                        <button id="render-phone-btn" onclick="copyField('phone', 'Phone number copied')" class="px-3.5 py-2 rounded-lg bg-white/[0.02] border border-white/[0.07] hover:border-goldAccent/40 transition-all flex items-center gap-2.5 group print-tag">
+                            <i class="fa-solid fa-phone text-goldAccent text-[11px]"></i>
+                            <span id="render-phone-top">+92 314 0337933</span>
+                            <i class="fa-regular fa-copy opacity-0 group-hover:opacity-100 transition-opacity text-[10px] text-zinc-500 no-print"></i>
+                        </button>
+
+                        <span class="px-3.5 py-2 rounded-lg bg-white/[0.02] border border-white/[0.07] flex items-center gap-2.5 print-tag">
+                            <i class="fa-solid fa-location-dot text-goldAccent text-[11px]"></i> <span id="render-location-top">Karachi, Pakistan</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Summary Bio -->
+            <div class="mt-9 pt-7 border-t border-white/[0.06]">
+                <h2 class="text-[10px] font-mono font-medium text-goldAccent uppercase tracking-[0.24em] mb-3">
+                    Executive Summary
+                </h2>
+                <p id="render-summary" class="text-zinc-300 leading-relaxed text-sm sm:text-[15px] font-light">
+                    Proactive IT Network Engineer with deep hands-on expertise in enterprise network design, core routing & switching, multi-vendor firewall hardening, and Windows/Linux server administration. Proven track record in virtualization (VMware & Hyper-V), data center operations, and engineering resilient, high-availability LAN, WAN, and VPN infrastructures.
+                </p>
+            </div>
+        </section>
+
+        <!-- SKILLS MATRIX SECTION -->
+        <section id="skills" class="section-block glass-panel rounded-2xl p-7 sm:p-11">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 mb-7 border-b border-white/[0.06]">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-[0.24em] text-goldAccent block mb-1.5">Technical Architecture</span>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-slate-50 tracking-tight">Core Competencies</h2>
+                </div>
+
+                <!-- Quiet Luxury Skill Filter Tabs -->
+                <div class="flex flex-wrap gap-1.5 text-[11px] font-mono no-print">
+                    <button onclick="filterSkills('all')" class="skill-tab px-3 py-1.5 rounded-md bg-goldAccent/15 text-goldAccent border border-goldAccent/35 font-medium transition-all" data-tab="all">All Domains</button>
+                    <button onclick="filterSkills('routing')" class="skill-tab px-3 py-1.5 rounded-md bg-transparent text-zinc-400 hover:text-slate-50 border border-white/[0.07] transition-all" data-tab="routing">Routing & Switching</button>
+                    <button onclick="filterSkills('security')" class="skill-tab px-3 py-1.5 rounded-md bg-transparent text-zinc-400 hover:text-slate-50 border border-white/[0.07] transition-all" data-tab="security">Security & Firewalls</button>
+                    <button onclick="filterSkills('servers')" class="skill-tab px-3 py-1.5 rounded-md bg-transparent text-zinc-400 hover:text-slate-50 border border-white/[0.07] transition-all" data-tab="servers">Servers & Cloud</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="skills-matrix">
+                <!-- Dynamically Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- EXPERIENCE SECTION -->
+        <section id="experience" class="section-block glass-panel rounded-2xl p-7 sm:p-11">
+            <div class="pb-6 mb-8 border-b border-white/[0.06]">
+                <span class="text-[10px] font-mono uppercase tracking-[0.24em] text-goldAccent block mb-1.5">Career Trajectory</span>
+                <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-slate-50 tracking-tight">Professional Experience</h2>
+            </div>
+
+            <div id="experience-list" class="space-y-8 relative before:absolute before:inset-y-2 before:left-2 before:w-[1px] before:bg-gradient-to-b before:from-goldAccent/60 before:via-white/10 before:to-transparent">
+                <!-- Dynamically Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- EDUCATION & DIPLOMAS SECTION -->
+        <section id="education" class="section-block glass-panel rounded-2xl p-7 sm:p-11">
+            <div class="pb-6 mb-7 border-b border-white/[0.06]">
+                <span class="text-[10px] font-mono uppercase tracking-[0.24em] text-goldAccent block mb-1.5">Academic Credentials</span>
+                <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-slate-50 tracking-tight">Education & Diplomas</h2>
+            </div>
+
+            <div id="education-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Dynamically Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section-block glass-panel rounded-2xl p-7 sm:p-11">
+            <div class="pb-6 mb-7 border-b border-white/[0.06]">
+                <span class="text-[10px] font-mono uppercase tracking-[0.24em] text-goldAccent block mb-1.5">Direct Channels</span>
+                <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-slate-50 tracking-tight">Contact Information</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <button onclick="copyField('phone', 'Phone number copied')" class="glass-card p-5 rounded-xl flex flex-col items-start text-left group">
+                    <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-goldAccent mb-2">Direct Line</span>
+                    <span id="render-phone-card" class="text-sm font-medium text-slate-50 group-hover:text-goldAccent transition-colors">+92 314 0337933</span>
+                    <span class="text-[11px] text-zinc-500 mt-1">Click to copy number</span>
+                </button>
+
+                <button onclick="copyField('email', 'Email address copied')" class="glass-card p-5 rounded-xl flex flex-col items-start text-left group">
+                    <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-goldAccent mb-2">Electronic Mail</span>
+                    <span id="render-email-card" class="text-sm font-medium text-slate-50 group-hover:text-goldAccent transition-colors">saad.hussain7@outlook.com</span>
+                    <span class="text-[11px] text-zinc-500 mt-1">Click to copy email</span>
+                </button>
+
+                <div class="glass-card p-5 rounded-xl flex flex-col items-start text-left">
+                    <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-goldAccent mb-2">Base Location</span>
+                    <span id="render-location-card" class="text-sm font-medium text-slate-50">Karachi, Pakistan</span>
+                    <span id="render-availability-card" class="text-[11px] text-zinc-500 mt-1">Available for Enterprise Roles</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/[0.06] py-7 text-xs text-zinc-500 no-print">
+        <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <p class="font-normal">Created by <strong id="render-footer-credit" class="text-goldAccent font-medium">Saad Hussain</strong></p>
+            <p id="render-footer-right" class="text-[11px] font-mono tracking-wider uppercase text-zinc-600">SSH Portfolio • Karachi, Pakistan</p>
+        </div>
+    </footer>
+
+    <!-- ======================================================================= -->
+    <!-- INTERACTIVE LUXURY RESUME BUILDER & LIVE EDITOR MODAL                   -->
+    <!-- ======================================================================= -->
+    <div id="editor-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 no-print">
+        <div class="glass-panel-gold w-full max-w-5xl h-[92vh] rounded-2xl flex flex-col overflow-hidden shadow-2xl border border-goldAccent/35">
+            
+            <!-- Modal Header -->
+            <div class="px-5 sm:px-7 py-4 border-b border-white/[0.08] flex items-center justify-between bg-obsidian/90 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-goldAccent/15 border border-goldAccent/40 flex items-center justify-center text-goldAccent">
+                        <i class="fa-solid fa-sliders text-xs"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-slate-50 leading-none">Resume Studio & Live Editor</h2>
+                        <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-400 mt-1">Edit fields, add sections, or export standalone website</p>
+                    </div>
+                </div>
+                <button onclick="closeEditor()" class="w-9 h-9 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-zinc-400 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Editor Navigation Tabs -->
+            <div class="px-5 sm:px-7 py-2.5 border-b border-white/[0.06] bg-charcoal/80 flex items-center gap-2 overflow-x-auto shrink-0 text-xs font-mono">
+                <button onclick="switchEditorTab('profile')" id="ed-tab-profile" class="ed-tab px-3.5 py-2 rounded-lg bg-goldAccent/15 text-goldAccent border border-goldAccent/40 font-medium whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-id-card"></i> 1. Profile & Contact
+                </button>
+                <button onclick="switchEditorTab('skills')" id="ed-tab-skills" class="ed-tab px-3.5 py-2 rounded-lg text-zinc-400 hover:text-slate-50 border border-transparent whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group"></i> 2. Skills Matrix
+                </button>
+                <button onclick="switchEditorTab('experience')" id="ed-tab-experience" class="ed-tab px-3.5 py-2 rounded-lg text-zinc-400 hover:text-slate-50 border border-transparent whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-briefcase"></i> 3. Experience
+                </button>
+                <button onclick="switchEditorTab('education')" id="ed-tab-education" class="ed-tab px-3.5 py-2 rounded-lg text-zinc-400 hover:text-slate-50 border border-transparent whitespace-nowrap flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap"></i> 4. Education & Certs
+                </button>
+            </div>
+
+            <!-- Editor Scrollable Form Area -->
+            <div class="flex-grow overflow-y-auto p-5 sm:p-7 space-y-6 bg-obsidian/60" id="editor-body">
+                
+                <!-- TAB 1: PROFILE & CONTACT FORM -->
+                <div id="ed-panel-profile" class="ed-panel space-y-6">
+                    <!-- Brand & Header Settings -->
+                    <div class="glass-card p-5 rounded-xl space-y-4">
+                        <h3 class="text-xs font-mono uppercase tracking-[0.2em] text-goldAccent border-b border-white/[0.06] pb-2">Header & Branding</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Monogram (3 Letters)</label>
+                                <input type="text" id="inp-monogram" maxlength="4" oninput="syncProfileFromForm()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Brand Title</label>
+                                <input type="text" id="inp-brand-title" oninput="syncProfileFromForm()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Brand Subtitle</label>
+                                <input type="text" id="inp-brand-sub" oninput="syncProfileFromForm()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Details -->
+                    <div class="glass-card p-5 rounded-xl space-y-4">
+                        <h3 class="text-xs font-mono uppercase tracking-[0.2em] text-goldAccent border-b border-white/[0.06] pb-2">Personal & Role Information</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Full Name</label>
+                                <input type="text" id="inp-full-name" oninput="syncProfileFromForm()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Top Role Badge</label>
+                                <input type="text" id="inp-role-badge" oninput="syncProfileFromForm()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Tagline / Specialty Headline</label>
+                                <input type="text" id="inp-headline" oninput="syncProfileFromForm()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50">
+                            </div>
+                        </div>
+
+                        <!-- Photo URL + Local File Upload -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div>
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Profile Photo URL</label>
+                                <input type="text" id="inp-photo-url" oninput="syncProfileFromForm()" placeholder="https://..." class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Or Upload Photo from PC</label>
+                                <label class="w-full px-3.5 py-2 rounded-lg bg-goldAccent/10 hover:bg-goldAccent/20 border border-goldAccent/35 text-goldAccent text-xs font-mono cursor-pointer flex items-center justify-center gap-2 transition-colors">
+                                    <i class="fa-solid fa-upload"></i> Choose Image File
+                                    <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" id="inp-show-verified" onchange="syncProfileFromForm()" class="w-4 h-4 accent-[#c6a87c]">
+                                <label for="inp-show-verified" class="text-xs text-zinc-300">Show Photo Corner Badge</label>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Photo Badge Text</label>
+                                <input type="text" id="inp-verified-text" oninput="syncProfileFromForm()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Executive Summary Bio</label>
+                            <textarea id="inp-summary" rows="4" oninput="syncProfileFromForm()" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50 leading-relaxed"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Contact & Footer -->
+                    <div class="glass-card p-5 rounded-xl space-y-4">
+                        <h3 class="text-xs font-mono uppercase tracking-[0.2em] text-goldAccent border-b border-white/[0.06] pb-2">Contact Channels & Footer</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Phone Number</label>
+                                <input type="text" id="inp-phone" oninput="syncProfileFromForm()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Email Address</label>
+                                <input type="email" id="inp-email" oninput="syncProfileFromForm()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Location</label>
+                                <input type="text" id="inp-location" oninput="syncProfileFromForm()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Availability Status Note</label>
+                                <input type="text" id="inp-availability" oninput="syncProfileFromForm()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[11px] font-mono text-zinc-400 mb-1.5">Footer Credit Name</label>
+                                <input type="text" id="inp-footer-credit" oninput="syncProfileFromForm()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-sm text-slate-50">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: SKILLS MATRIX FORM -->
+                <div id="ed-panel-skills" class="ed-panel hidden space-y-5">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs text-zinc-400">Add new skill categories, rename domains, or add/remove individual skill tags.</p>
+                        <button onclick="addSkillCategory()" class="px-3.5 py-2 rounded-lg bg-goldAccent text-obsidian font-semibold text-xs font-mono uppercase tracking-wider hover:bg-goldHover transition-colors flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-plus"></i> Add Skill Category
+                        </button>
+                    </div>
+                    <div id="ed-skills-container" class="space-y-4">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- TAB 3: WORK EXPERIENCE FORM -->
+                <div id="ed-panel-experience" class="ed-panel hidden space-y-5">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs text-zinc-400">Edit job titles, companies, dates, or add/remove bullet achievements.</p>
+                        <button onclick="addExperienceItem()" class="px-3.5 py-2 rounded-lg bg-goldAccent text-obsidian font-semibold text-xs font-mono uppercase tracking-wider hover:bg-goldHover transition-colors flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-plus"></i> Add New Job
+                        </button>
+                    </div>
+                    <div id="ed-experience-container" class="space-y-5">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- TAB 4: EDUCATION & CERTIFICATIONS FORM -->
+                <div id="ed-panel-education" class="ed-panel hidden space-y-5">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs text-zinc-400">Manage degrees, diplomas, certifications, and institutions.</p>
+                        <button onclick="addEducationItem()" class="px-3.5 py-2 rounded-lg bg-goldAccent text-obsidian font-semibold text-xs font-mono uppercase tracking-wider hover:bg-goldHover transition-colors flex items-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-plus"></i> Add Education / Cert
+                        </button>
+                    </div>
+                    <div id="ed-education-container" class="space-y-4">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer Actions -->
+            <div class="px-5 sm:px-7 py-4 border-t border-white/[0.08] bg-obsidian/95 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <button onclick="openResetConfirm()" class="px-3.5 py-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 text-xs font-mono transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Default
+                </button>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="downloadStandaloneHTML()" class="px-4 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-goldAccent/40 text-goldAccent text-xs font-mono uppercase tracking-wider transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-file-code"></i> Download Updated HTML
+                    </button>
+                    <button onclick="closeEditor()" class="px-5 py-2 rounded-lg bg-goldAccent hover:bg-goldHover text-obsidian font-bold text-xs font-mono uppercase tracking-wider transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-check"></i> Save & View Resume
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRMATION MODAL FOR RESET (No browser confirm()) -->
+    <div id="reset-confirm-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="glass-panel-gold max-w-md w-full rounded-2xl p-6 space-y-4 border border-goldAccent/40">
+            <h3 class="font-serif text-2xl font-semibold text-slate-50">Restore Original Resume?</h3>
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                This will discard your custom edits and restore Saad Sufiyan Hussain's default resume data.
+            </p>
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="closeResetConfirm()" class="px-4 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-xs font-mono text-zinc-300">Cancel</button>
+                <button onclick="confirmResetData()" class="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white text-xs font-mono font-semibold">Yes, Reset Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        const STORAGE_KEY = 'ssh_portfolio_resume_data_v1';
+
+        const defaultResumeData = {
+            profile: {
+                monogram: 'SSH',
+                brandTitle: 'SSH Portfolio',
+                brandSubtitle: 'Executive Engineering',
+                fullName: 'Saad Sufiyan Hussain',
+                roleBadge: 'Senior IT & Network Infrastructure Engineer',
+                headline: 'Enterprise Network Architecture • Multi-Vendor Security • Virtualization',
+                photoUrl: 'https://i.ibb.co/0p13NQC3/image.jpg',
+                showVerified: true,
+                verifiedText: 'VERIFIED',
+                email: 'saad.hussain7@outlook.com',
+                phone: '+92 314 0337933',
+                location: 'Karachi, Pakistan',
+                availability: 'Available for Enterprise Roles',
+                summary: 'Proactive IT Network Engineer with deep hands-on expertise in enterprise network design, core routing & switching, multi-vendor firewall hardening, and Windows/Linux server administration. Proven track record in virtualization (VMware & Hyper-V), data center operations, and engineering resilient, high-availability LAN, WAN, and VPN infrastructures.',
+                footerCredit: 'Saad Hussain'
+            },
+            skills: [
+                {
+                    id: 'sk-1',
+                    title: 'Routing & Switching',
+                    category: 'routing',
+                    icon: 'fa-solid fa-network-wired',
+                    tags: ['Cisco Configuration', 'Juniper Configuration', 'MikroTik Configuration', 'OSPF & BGP Protocols', 'TCP/IP, VLAN, DHCP', 'Network Design & Setup']
+                },
+                {
+                    id: 'sk-2',
+                    title: 'Security & Firewalls',
+                    category: 'security',
+                    icon: 'fa-solid fa-shield-halved',
+                    tags: ['FortiGate Firewall', 'Palo Alto Configuration', 'Cisco ASA Firewall', 'Network Hardening', 'IPsec & SSL VPN']
+                },
+                {
+                    id: 'sk-3',
+                    title: 'Server Administration',
+                    category: 'servers',
+                    icon: 'fa-solid fa-server',
+                    tags: ['Windows Server Admin', 'Linux Server Admin', 'Active Directory', 'DNS Infrastructure', 'Server Monitoring']
+                },
+                {
+                    id: 'sk-4',
+                    title: 'Virtualization & Data Center',
+                    category: 'servers',
+                    icon: 'fa-solid fa-cubes',
+                    tags: ['VMware Virtualization', 'Hyper-V Virtualization', 'LAN / WAN Management', 'Disaster Recovery & Backup', 'High Availability (HA)']
+                }
+            ],
+            experience: [
+                {
+                    id: 'exp-1',
+                    role: 'Network Engineer',
+                    company: 'Al Dehlawi Optical Industries, Karachi',
+                    period: 'Oct 2024 – Present',
+                    highlight: true,
+                    bullets: [
+                        'Managing enterprise network infrastructure and resolving complex multi-site connectivity bottlenecks.',
+                        'Architecting and configuring edge routers, core switches, VLAN topologies, and firewall security policies.',
+                        'Monitoring real-time network telemetry, maintaining high uptime, and enforcing enterprise hardening standards.'
+                    ]
+                },
+                {
+                    id: 'exp-2',
+                    role: 'System Support Engineer',
+                    company: 'Mehran Hotel, Karachi',
+                    period: 'May 2022 – Feb 2024',
+                    highlight: false,
+                    bullets: [
+                        'Directed enterprise IT support across hospitality management systems, servers, and networking infrastructure.',
+                        'Administered Windows servers, Active Directory access governance, and core DNS/DHCP network services.',
+                        'Resolved critical hardware, OS, and endpoint connectivity disruptions with rapid operational recovery.'
+                    ]
+                },
+                {
+                    id: 'exp-3',
+                    role: 'Network Support Engineer',
+                    company: 'A.A Joyland (Pvt) Ltd, Karachi',
+                    period: 'May 2018 – Mar 2021',
+                    highlight: false,
+                    bullets: [
+                        'Deployed and maintained physical and logical LAN/WAN infrastructure across operational facilities.',
+                        'Assisted in configuring routing & switching equipment and proactive system health monitoring.',
+                        'Executed routine backup schedules and resolved infrastructure-level system incidents.'
+                    ]
+                }
+            ],
+            education: [
+                {
+                    id: 'edu-1',
+                    period: '2025 – Present',
+                    title: "Bachelor's in Computer Science",
+                    institution: 'Allama Iqbal University, Islamabad',
+                    highlight: true
+                },
+                {
+                    id: 'edu-2',
+                    period: '2017 – 2021',
+                    title: "Bachelor's in Business Administration",
+                    institution: 'Indus University, Karachi',
+                    highlight: false
+                },
+                {
+                    id: 'edu-3',
+                    period: '2021',
+                    title: 'Diploma in Hardware & Networking (DCHN)',
+                    institution: 'Enterprise Hardware Systems & Networking',
+                    highlight: true
+                },
+                {
+                    id: 'edu-4',
+                    period: '2019',
+                    title: 'Diploma in Information Technology (DIT)',
+                    institution: 'IT Infrastructure & Systems Fundamentals',
+                    highlight: false
+                }
+            ]
+        };
+
+        let resumeData = loadResumeData();
+        let activeSkillFilter = 'all';
+
+        function loadResumeData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+            } catch (e) {
+                console.error('Failed to read from localStorage', e);
+            }
+            return JSON.parse(JSON.stringify(defaultResumeData));
+        }
+
+        function saveResumeData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(resumeData));
+            } catch (e) {
+                console.error('Failed to save to localStorage', e);
+            }
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Render entire resume DOM from state
+        function renderResume() {
+            const p = resumeData.profile;
+
+            // Document Title & Header Brand
+            document.title = `${p.brandTitle} | ${p.fullName}`;
+            const monogramEl = document.querySelector('header a div:first-child');
+            const brandTitleEl = document.querySelector('header a span:first-child');
+            const brandSubEl = document.querySelector('header a span:last-child');
+            if (monogramEl) monogramEl.textContent = p.monogram;
+            if (brandTitleEl) brandTitleEl.textContent = p.brandTitle;
+            if (brandSubEl) brandSubEl.textContent = p.brandSubtitle;
+
+            // Hero & Profile
+            const photoEl = document.getElementById('render-photo');
+            if (photoEl && p.photoUrl) {
+                photoEl.src = p.photoUrl;
+                photoEl.alt = p.fullName;
+            }
+            const verifiedEl = document.getElementById('render-verified-badge');
+            if (verifiedEl) {
+                verifiedEl.textContent = p.verifiedText || 'VERIFIED';
+                verifiedEl.style.display = p.showVerified ? 'block' : 'none';
+            }
+
+            document.getElementById('render-role-badge').textContent = p.roleBadge;
+            document.getElementById('render-full-name').textContent = p.fullName;
+            document.getElementById('render-headline').textContent = p.headline;
+            document.getElementById('render-email-top').textContent = p.email;
+            document.getElementById('render-phone-top').textContent = p.phone;
+            document.getElementById('render-location-top').textContent = p.location;
+            document.getElementById('render-summary').textContent = p.summary;
+
+            // Contact Cards & Footer
+            document.getElementById('render-phone-card').textContent = p.phone;
+            document.getElementById('render-email-card').textContent = p.email;
+            document.getElementById('render-location-card').textContent = p.location;
+            document.getElementById('render-availability-card').textContent = p.availability;
+            document.getElementById('render-footer-credit').textContent = p.footerCredit;
+            document.getElementById('render-footer-right').textContent = `${p.brandTitle} • ${p.location}`;
+
+            // Render Skills Matrix
+            const skillsContainer = document.getElementById('skills-matrix');
+            skillsContainer.innerHTML = resumeData.skills.map(group => {
+                const isHidden = activeSkillFilter !== 'all' && group.category !== activeSkillFilter;
+                const tagsHtml = group.tags.map(tag => `
+                    <span class="px-3 py-1 rounded-md bg-obsidian/80 border border-white/[0.06] text-xs text-zinc-200 print-tag">${escapeHTML(tag)}</span>
+                `).join('');
+
+                return `
+                    <div class="skill-group glass-card p-5 rounded-xl" data-category="${escapeHTML(group.category)}" style="display: ${isHidden ? 'none' : 'block'};">
+                        <h3 class="text-[11px] font-mono uppercase tracking-[0.18em] text-goldAccent mb-3.5 flex items-center gap-2">
+                            <i class="${escapeHTML(group.icon || 'fa-solid fa-microchip')} text-[10px]"></i> ${escapeHTML(group.title)}
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            ${tagsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Experience List
+            const expContainer = document.getElementById('experience-list');
+            expContainer.innerHTML = resumeData.experience.map((job, idx) => {
+                const dotClass = idx === 0 ? 'bg-goldAccent' : (idx === 1 ? 'bg-zinc-500' : 'bg-zinc-700');
+                const topBorderClass = idx === 0 ? '' : 'pt-2 border-t border-white/[0.04]';
+                const dotTopClass = idx === 0 ? 'top-2' : 'top-4';
+                const companyClass = job.highlight ? 'text-goldAccent' : 'text-zinc-400';
+
+                const bulletsHtml = job.bullets.map(b => `
+                    <li class="flex items-start gap-2.5">
+                        <span class="text-goldAccent/80 mt-0.5">—</span>
+                        <span>${escapeHTML(b)}</span>
+                    </li>
+                `).join('');
+
+                return `
+                    <div class="relative pl-8 ${topBorderClass}">
+                        <span class="absolute left-[4.5px] ${dotTopClass} w-2 h-2 rounded-full ${dotClass} ring-4 ring-obsidian"></span>
+                        <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-1 mb-2">
+                            <div>
+                                <h3 class="text-lg font-semibold text-slate-50">${escapeHTML(job.role)}</h3>
+                                <p class="text-xs font-medium ${companyClass} tracking-wide">${escapeHTML(job.company)}</p>
+                            </div>
+                            <span class="text-[11px] font-mono text-zinc-400 tracking-wider">
+                                ${escapeHTML(job.period)}
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-xs sm:text-sm text-zinc-300 font-light mt-3">
+                            ${bulletsHtml}
+                        </ul>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Education List
+            const eduContainer = document.getElementById('education-list');
+            eduContainer.innerHTML = resumeData.education.map(edu => {
+                const periodColor = edu.highlight ? 'text-goldAccent' : 'text-zinc-400';
+                return `
+                    <div class="glass-card p-5 rounded-xl">
+                        <span class="text-[11px] font-mono ${periodColor} tracking-wider">${escapeHTML(edu.period)}</span>
+                        <h3 class="text-base font-semibold text-slate-50 mt-1.5">${escapeHTML(edu.title)}</h3>
+                        <p class="text-xs text-zinc-400 mt-1">${escapeHTML(edu.institution)}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // EDITOR MODAL & FORM POPULATION LOGIC
+        // =====================================================================
+        function openEditor() {
+            populateEditorForms();
+            document.getElementById('editor-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEditor() {
+            document.getElementById('editor-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+            showToast('Changes saved to browser');
+        }
+
+        function switchEditorTab(tabName) {
+            document.querySelectorAll('.ed-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`ed-panel-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.ed-tab').forEach(btn => {
+                btn.classList.remove('bg-goldAccent/15', 'text-goldAccent', 'border-goldAccent/40', 'font-medium');
+                btn.classList.add('text-zinc-400', 'border-transparent');
+            });
+
+            const activeBtn = document.getElementById(`ed-tab-${tabName}`);
+            activeBtn.classList.add('bg-goldAccent/15', 'text-goldAccent', 'border-goldAccent/40', 'font-medium');
+            activeBtn.classList.remove('text-zinc-400', 'border-transparent');
+        }
+
+        function populateEditorForms() {
+            const p = resumeData.profile;
+            document.getElementById('inp-monogram').value = p.monogram;
+            document.getElementById('inp-brand-title').value = p.brandTitle;
+            document.getElementById('inp-brand-sub').value = p.brandSubtitle;
+            document.getElementById('inp-full-name').value = p.fullName;
+            document.getElementById('inp-role-badge').value = p.roleBadge;
+            document.getElementById('inp-headline').value = p.headline;
+            document.getElementById('inp-photo-url').value = p.photoUrl.startsWith('data:') ? '' : p.photoUrl;
+            document.getElementById('inp-show-verified').checked = !!p.showVerified;
+            document.getElementById('inp-verified-text').value = p.verifiedText;
+            document.getElementById('inp-summary').value = p.summary;
+            document.getElementById('inp-phone').value = p.phone;
+            document.getElementById('inp-email').value = p.email;
+            document.getElementById('inp-location').value = p.location;
+            document.getElementById('inp-availability').value = p.availability;
+            document.getElementById('inp-footer-credit').value = p.footerCredit;
+
+            renderEditorSkills();
+            renderEditorExperience();
+            renderEditorEducation();
+        }
+
+        function syncProfileFromForm() {
+            const p = resumeData.profile;
+            p.monogram = document.getElementById('inp-monogram').value;
+            p.brandTitle = document.getElementById('inp-brand-title').value;
+            p.brandSubtitle = document.getElementById('inp-brand-sub').value;
+            p.fullName = document.getElementById('inp-full-name').value;
+            p.roleBadge = document.getElementById('inp-role-badge').value;
+            p.headline = document.getElementById('inp-headline').value;
+
+            const typedUrl = document.getElementById('inp-photo-url').value.trim();
+            if (typedUrl) {
+                p.photoUrl = typedUrl;
+            }
+
+            p.showVerified = document.getElementById('inp-show-verified').checked;
+            p.verifiedText = document.getElementById('inp-verified-text').value;
+            p.summary = document.getElementById('inp-summary').value;
+            p.phone = document.getElementById('inp-phone').value;
+            p.email = document.getElementById('inp-email').value;
+            p.location = document.getElementById('inp-location').value;
+            p.availability = document.getElementById('inp-availability').value;
+            p.footerCredit = document.getElementById('inp-footer-credit').value;
+
+            saveResumeData();
+            renderResume();
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                resumeData.profile.photoUrl = e.target.result;
+                document.getElementById('inp-photo-url').value = '';
+                saveResumeData();
+                renderResume();
+                showToast('Profile photo updated');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // --- SKILLS EDITOR ---
+        function renderEditorSkills() {
+            const container = document.getElementById('ed-skills-container');
+            container.innerHTML = resumeData.skills.map((group, gIdx) => {
+                const tagsHtml = group.tags.map((tag, tIdx) => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-obsidian border border-white/[0.12] text-xs text-zinc-200">
+                        ${escapeHTML(tag)}
+                        <button onclick="removeSkillTag(${gIdx}, ${tIdx})" class="text-zinc-500 hover:text-red-400 transition-colors ml-1">
+                            <i class="fa-solid fa-xmark text-[10px]"></i>
+                        </button>
+                    </span>
+                `).join('');
+
+                return `
+                    <div class="glass-card p-5 rounded-xl space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.06] pb-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-grow">
+                                <div>
+                                    <label class="block text-[10px] font-mono text-zinc-400 mb-1">Category Name</label>
+                                    <input type="text" value="${escapeHTML(group.title)}" oninput="updateSkillCategory(${gIdx}, 'title', this.value)" class="w-full px-3 py-1.5 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-xs text-slate-50">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-mono text-zinc-400 mb-1">Filter Domain</label>
+                                    <select onchange="updateSkillCategory(${gIdx}, 'category', this.value)" class="w-full px-3 py-1.5 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-xs text-slate-50">
+                                        <option value="routing" ${group.category === 'routing' ? 'selected' : ''}>Routing & Switching</option>
+                                        <option value="security" ${group.category === 'security' ? 'selected' : ''}>Security & Firewalls</option>
+                                        <option value="servers" ${group.category === 'servers' ? 'selected' : ''}>Servers & Cloud</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button onclick="deleteSkillCategory(${gIdx})" class="px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-[11px] font-mono self-end sm:self-center shrink-0">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </button>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-mono text-zinc-400 mb-2">Skill Tags</label>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                ${tagsHtml}
+                            </div>
+                            <div class="flex gap-2">
+                                <input type="text" id="new-tag-inp-${gIdx}" placeholder="Type a new skill and click Add..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addSkillTag(${gIdx});}" class="flex-grow px-3 py-1.5 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-xs text-slate-50">
+                                <button onclick="addSkillTag(${gIdx})" class="px-3.5 py-1.5 rounded-lg bg-goldAccent/15 hover:bg-goldAccent hover:text-obsidian text-goldAccent border border-goldAccent/40 text-xs font-mono transition-colors">
+                                    + Add Tag
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateSkillCategory(gIdx, field, val) {
+            resumeData.skills[gIdx][field] = val;
+            saveResumeData();
+            renderResume();
+        }
+
+        function addSkillTag(gIdx) {
+            const inp = document.getElementById(`new-tag-inp-${gIdx}`);
+            const val = inp.value.trim();
+            if (!val) return;
+            resumeData.skills[gIdx].tags.push(val);
+            inp.value = '';
+            saveResumeData();
+            renderEditorSkills();
+            renderResume();
+        }
+
+        function removeSkillTag(gIdx, tIdx) {
+            resumeData.skills[gIdx].tags.splice(tIdx, 1);
+            saveResumeData();
+            renderEditorSkills();
+            renderResume();
+        }
+
+        function addSkillCategory() {
+            resumeData.skills.push({
+                id: 'sk-' + Date.now(),
+                title: 'New Technical Domain',
+                category: 'routing',
+                icon: 'fa-solid fa-microchip',
+                tags: ['New Skill 1', 'New Skill 2']
+            });
+            saveResumeData();
+            renderEditorSkills();
+            renderResume();
+        }
+
+        function deleteSkillCategory(gIdx) {
+            resumeData.skills.splice(gIdx, 1);
+            saveResumeData();
+            renderEditorSkills();
+            renderResume();
+        }
+
+        // --- EXPERIENCE EDITOR ---
+        function renderEditorExperience() {
+            const container = document.getElementById('ed-experience-container');
+            container.innerHTML = resumeData.experience.map((job, jIdx) => {
+                const bulletsHtml = job.bullets.map((b, bIdx) => `
+                    <div class="flex items-start gap-2">
+                        <textarea rows="2" oninput="updateJobBullet(${jIdx}, ${bIdx}, this.value)" class="flex-grow px-3 py-1.5 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-xs text-slate-50">${escapeHTML(b)}</textarea>
+                        <button onclick="removeJobBullet(${jIdx}, ${bIdx})" class="p-2 rounded-lg bg-white/[0.04] hover:bg-red-500/20 text-zinc-400 hover:text-red-400 transition-colors">
+                            <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="glass-card p-5 rounded-xl space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                            <span class="text-xs font-mono text-goldAccent uppercase tracking-wider">Position #${jIdx + 1}</span>
+                            <button onclick="deleteExperienceItem(${jIdx})" class="px-3 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-[11px] font-mono">
+                                <i class="fa-solid fa-trash"></i> Remove Job
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[10px] font-mono text-zinc-400 mb-1">Job Title / Role</label>
+                                <input type="text" value="${escapeHTML(job.role)}" oninput="updateExperienceField(${jIdx}, 'role', this.value)" class="w-full px-3 py-1.5 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-xs text-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-mono text-zinc-400 mb-1">Company & City</label>
+                                <input type="text" value="${escapeHTML(job.company)}" oninput="updateExperienceField(${jIdx}, 'company', this.value)" class="w-full px-3 py-1.5 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-xs text-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-mono text-zinc-400 mb-1">Duration / Dates</label>
+                                <input type="text" value="${escapeHTML(job.period)}" oninput="updateExperienceField(${jIdx}, 'period', this.value)" class="w-full px-3 py-1.5 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-xs text-slate-50">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="job-hl-${jIdx}" ${job.highlight ? 'checked' : ''} onchange="updateExperienceField(${jIdx}, 'highlight', this.checked)" class="w-3.5 h-3.5 accent-[#c6a87c]">
+                            <label for="job-hl-${jIdx}" class="text-[11px] text-zinc-400">Highlight company name in champagne gold</label>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label class="text-[10px] font-mono text-zinc-400">Key Responsibilities & Achievements</label>
+                                <button onclick="addJobBullet(${jIdx})" class="text-[11px] font-mono text-goldAccent hover:underline">+ Add Bullet</button>
+                            </div>
+                            <div class="space-y-2">
+                                ${bulletsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateExperienceField(jIdx, field, val) {
+            resumeData.experience[jIdx][field] = val;
+            saveResumeData();
+            renderResume();
+        }
+
+        function updateJobBullet(jIdx, bIdx, val) {
+            resumeData.experience[jIdx].bullets[bIdx] = val;
+            saveResumeData();
+            renderResume();
+        }
+
+        function addJobBullet(jIdx) {
+            resumeData.experience[jIdx].bullets.push('New responsibility or technical achievement.');
+            saveResumeData();
+            renderEditorExperience();
+            renderResume();
+        }
+
+        function removeJobBullet(jIdx, bIdx) {
+            resumeData.experience[jIdx].bullets.splice(bIdx, 1);
+            saveResumeData();
+            renderEditorExperience();
+            renderResume();
+        }
+
+        function addExperienceItem() {
+            resumeData.experience.unshift({
+                id: 'exp-' + Date.now(),
+                role: 'New Position Title',
+                company: 'Company Name, City',
+                period: '2026 – Present',
+                highlight: true,
+                bullets: ['Describe your primary role and engineering impact here.']
+            });
+            saveResumeData();
+            renderEditorExperience();
+            renderResume();
+        }
+
+        function deleteExperienceItem(jIdx) {
+            resumeData.experience.splice(jIdx, 1);
+            saveResumeData();
+            renderEditorExperience();
+            renderResume();
+        }
+
+        // --- EDUCATION EDITOR ---
+        function renderEditorEducation() {
+            const container = document.getElementById('ed-education-container');
+            container.innerHTML = resumeData.education.map((edu, eIdx) => `
+                <div class="glass-card p-5 rounded-xl space-y-3">
+                    <div class="flex items-center justify-between border-b border-white/[0.06] pb-2">
+                        <span class="text-xs font-mono text-goldAccent">Credential #${eIdx + 1}</span>
+                        <button onclick="deleteEducationItem(${eIdx})" class="px-2.5 py-1 rounded bg-red-500/10 hover:bg-red-500/20 text-red-400 text-[11px] font-mono">
+                            <i class="fa-solid fa-trash"></i> Remove
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-mono text-zinc-400 mb-1">Year / Period</label>
+                            <input type="text" value="${escapeHTML(edu.period)}" oninput="updateEducationField(${eIdx}, 'period', this.value)" class="w-full px-3 py-1.5 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-xs text-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono text-zinc-400 mb-1">Degree / Diploma Title</label>
+                            <input type="text" value="${escapeHTML(edu.title)}" oninput="updateEducationField(${eIdx}, 'title', this.value)" class="w-full px-3 py-1.5 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-xs text-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-mono text-zinc-400 mb-1">University / Institute</label>
+                            <input type="text" value="${escapeHTML(edu.institution)}" oninput="updateEducationField(${eIdx}, 'institution', this.value)" class="w-full px-3 py-1.5 rounded-lg bg-obsidian border border-white/[0.1] focus:border-goldAccent outline-none text-xs text-slate-50">
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="edu-hl-${eIdx}" ${edu.highlight ? 'checked' : ''} onchange="updateEducationField(${eIdx}, 'highlight', this.checked)" class="w-3.5 h-3.5 accent-[#c6a87c]">
+                        <label for="edu-hl-${eIdx}" class="text-[11px] text-zinc-400">Highlight year in champagne gold</label>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateEducationField(eIdx, field, val) {
+            resumeData.education[eIdx][field] = val;
+            saveResumeData();
+            renderResume();
+        }
+
+        function addEducationItem() {
+            resumeData.education.push({
+                id: 'edu-' + Date.now(),
+                period: '2026',
+                title: 'New Certification or Degree',
+                institution: 'Institution Name',
+                highlight: true
+            });
+            saveResumeData();
+            renderEditorEducation();
+            renderResume();
+        }
+
+        function deleteEducationItem(eIdx) {
+            resumeData.education.splice(eIdx, 1);
+            saveResumeData();
+            renderEditorEducation();
+            renderResume();
+        }
+
+        // --- RESET & STANDALONE EXPORT ---
+        function openResetConfirm() {
+            document.getElementById('reset-confirm-modal').classList.remove('hidden');
+        }
+
+        function closeResetConfirm() {
+            document.getElementById('reset-confirm-modal').classList.add('hidden');
+        }
+
+        function confirmResetData() {
+            localStorage.removeItem(STORAGE_KEY);
+            resumeData = JSON.parse(JSON.stringify(defaultResumeData));
+            renderResume();
+            populateEditorForms();
+            closeResetConfirm();
+            showToast('Default resume restored');
+        }
+
+        function downloadStandaloneHTML() {
+            // Ensure modal is closed in exported HTML
+            const modal = document.getElementById('editor-modal');
+            const wasOpen = !modal.classList.contains('hidden');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+
+            // Bake updated resumeData directly into defaultResumeData inside the exported file
+            let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const serializedData = JSON.stringify(resumeData, null, 8);
+            fullHtml = fullHtml.replace(
+                /const defaultResumeData = \{[\s\S]*?\n        \};/,
+                `const defaultResumeData = ${serializedData};`
+            );
+
+            if (wasOpen) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const safeName = (resumeData.profile.fullName || 'resume').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            a.href = url;
+            a.download = `${safeName}-portfolio.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Updated HTML website downloaded');
+        }
+
+        // Copy to clipboard using dynamic profile fields
+        function copyField(fieldKey, message) {
+            const val = resumeData.profile[fieldKey] || '';
+            copyToClipboard(val, message);
+        }
+
+        function copyToClipboard(text, message) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.textContent = msg;
+            
+            toast.classList.remove('opacity-0', 'translate-y-[-20px]', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-[-20px]', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Skill Filtering Logic
+        function filterSkills(tabCategory) {
+            activeSkillFilter = tabCategory;
+            const skillGroups = document.querySelectorAll('.skill-group');
+            const tabs = document.querySelectorAll('.skill-tab');
+
+            tabs.forEach(tab => {
+                if (tab.getAttribute('data-tab') === tabCategory) {
+                    tab.classList.add('bg-goldAccent/15', 'text-goldAccent', 'border-goldAccent/35', 'font-medium');
+                    tab.classList.remove('bg-transparent', 'text-zinc-400', 'border-white/[0.07]');
+                } else {
+                    tab.classList.remove('bg-goldAccent/15', 'text-goldAccent', 'border-goldAccent/35', 'font-medium');
+                    tab.classList.add('bg-transparent', 'text-zinc-400', 'border-white/[0.07]');
+                }
+            });
+
+            skillGroups.forEach(group => {
+                if (tabCategory === 'all' || group.getAttribute('data-category') === tabCategory) {
+                    group.style.display = 'block';
+                } else {
+                    group.style.display = 'none';
+                }
+            });
+        }
+
+        // Active Tab Highlight on Scroll
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll("nav.nav-tabs-container a");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= sectionTop - 130) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((a) => {
+                a.classList.remove("nav-tab-active");
+                if (a.getAttribute("href") === `#${current}`) {
+                    a.classList.add("nav-tab-active");
+                }
+            });
+        });
+
+        // Initial Render on Load
+        renderResume();
+    </script>
+</body>
+</html>
